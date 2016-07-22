@@ -24,6 +24,6 @@ Welcome to the multiLIVEhouse wiki!
 * [Return an Ad Tag](adtag/return_an_ad_tag.markdown)
 * [Update an Ad Tag](adtag/update_an_ad_tag.markdown)
 
-## Cateogry
+## Cateogry<a name="Cateogry"></a>
 
 * [Get Categories](cateogry/get_categories.markdown)
