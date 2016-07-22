@@ -1,4 +1,4 @@
-# Straas API Documentation
+# Straas Documentation
 
 ## AccountService
 
