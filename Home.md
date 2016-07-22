@@ -1511,3 +1511,1081 @@ X-Runtime: 0.010694</pre>
   "created_at": "2016-07-19T03:41:29Z",
   "updated_at": "2016-07-19T03:41:29Z"
 }</pre>
+
+## Get Playlists
+
+### GET /api/v1/account/playlists
+
+Get playlists.
+
+### Parameters
+
+| Name | Description | Required | Scope |
+|------|-------------|----------|-------|
+| page | Page of results to fetch | false |  |
+| per_page | Number of results to return per page | false |  |
+
+
+### Response Fields
+
+Name : id
+Description : playlist id
+
+Name : account_id
+Description : 
+
+Name : title
+Description : 
+
+Name : synopsis
+Description : 
+
+Name : videos_count
+Description : videos count
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : poster_url
+Description : 
+
+Name : embed_url
+Description : 
+
+Name : user
+Description : user item
+
+Name : id
+Description : ad tag id
+
+Name : name
+Description : 
+
+Name : url
+Description : 
+
+Name : default
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : ad_play_mode
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+### Request
+
+#### Headers
+
+<pre>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjU2LCJleHAiOjE0Njg5ODYwODh9.VaXQ6lp6EROqqUImjGbj5R62OHH-YXl2v2hxmVJUt_E
+Content-Type: application/json
+Host: example.org
+Cookie: </pre>
+
+#### Route
+
+<pre>GET /api/v1/account/playlists?page=1&amp;per_page=5</pre>
+
+#### Query Parameters
+
+<pre>page: 1
+per_page: 5</pre>
+
+### Response
+
+#### Headers
+
+<pre>Total: 1
+Per-Page: 5
+Content-Type: application/json
+Content-Length: 382
+ETag: W/&quot;c913c17885cc90150b5658f2b419fa13&quot;
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 86fbc0fe-f13a-4881-9261-f0dfe2b4a917
+X-Runtime: 0.076671</pre>
+
+#### Status
+
+<pre>200 OK</pre>
+
+#### Body
+
+<pre>[
+  {
+    "id": "BvDvzuxH",
+    "account_id": "straas-dev-14",
+    "title": "video title1",
+    "synopsis": "Voluptatibus assumenda qui et dignissimos.",
+    "videos_count": 0,
+    "thumbnail_urls": null,
+    "poster_url": null,
+    "embed_url": "https://app-staging.straas.net/straas-dev-14/playlists/BvDvzuxH",
+    "user": null,
+    "ad_tag": null,
+    "ad_play_mode": "once",
+    "created_at": "2016-07-19T03:41:28Z",
+    "updated_at": "2016-07-19T03:41:28Z"
+  }
+]</pre>
+
+## Get Video Details
+
+### GET /api/v1/account/videos/:id
+
+Get the video details.
+
+### Parameters
+
+| Name | Description | Required | Scope |
+|------|-------------|----------|-------|
+| id | The video id | true |  |
+
+
+### Response Fields
+
+Name : id
+Description : video id
+
+Name : account_id
+Description : 
+
+Name : title
+Description : 
+
+Name : synopsis
+Description : 
+
+Name : listed
+Description : 
+
+Name : available
+Description : 
+
+Name : accomplished
+Description : 
+
+Name : duration
+Description : 
+
+Name : resolution
+Description : 
+
+Name : embed_url
+Description : 
+
+Name : id
+Description : 
+
+Name : author
+Description : 
+
+Name : location
+Description : 
+
+Name : language
+Description : 
+
+Name : video_id
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : poster_url
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : source
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : id
+Description : 
+
+Name : custom
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : pre
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : mid
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : post
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : poster_type
+Description : Thumbnail set poster type
+
+Name : thumbnail_urls
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : update_at
+Description : Thumbnail set update at
+
+Name : id
+Description : Category id
+
+Name : default
+Description : 
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : videos_count
+Description : 
+
+Name : parent_id
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : id
+Description : ad tag id
+
+Name : name
+Description : 
+
+Name : url
+Description : 
+
+Name : default
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : user
+Description : user item
+
+Name : id
+Description : tag id
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : taggings_count
+Description : 
+
+Name : statistic_summary
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+### Request
+
+#### Headers
+
+<pre>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjU5LCJleHAiOjE0Njg5ODYwODh9.Jxdbl6fBtkzBwAHUL7t-tZzlL-ZYfxBtAeyTuuOU5pg
+Content-Type: application/json
+Host: example.org
+Cookie: </pre>
+
+#### Route
+
+<pre>GET /api/v1/account/videos/MaRRu56A</pre>
+
+### Response
+
+#### Headers
+
+<pre>Content-Type: application/json
+Content-Length: 1245
+ETag: W/&quot;2bc4fca58fcc8276e0124be2d137db7a&quot;
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 640f1767-a51a-4fe3-b401-2c18f43169b7
+X-Runtime: 0.044587</pre>
+
+#### Status
+
+<pre>200 OK</pre>
+
+#### Body
+
+<pre>{
+  "id": "MaRRu56A",
+  "account_id": "straas-dev-19",
+  "title": "Accusantium eos et quasi voluptatem necessitatibus.",
+  "synopsis": "Voluptates a esse qui.",
+  "public": true,
+  "accomplished": true,
+  "duration": 9340521,
+  "resolution": "_1080p",
+  "privacy": "PUBLIC",
+  "available": true,
+  "available_from": null,
+  "available_till": null,
+  "stream_url": "http://example.com/test.m3u8",
+  "metadata": {
+    "id": 10,
+    "author": null,
+    "location": null,
+    "language": null,
+    "video_id": "MaRRu56A",
+    "updated_at": "2016-07-19T03:41:28Z"
+  },
+  "poster_url": null,
+  "thumbnail_urls": null,
+  "download_urls": {
+    "source": "gs://straasio-vod-raw-staging-as/straas-dev-19/201607190341_MaRRu56A"
+  },
+  "embed_url": "https://app-staging.straas.net/straas-dev-19/videos/MaRRu56A",
+  "thumbnail_set": null,
+  "category": {
+    "id": 185,
+    "default": true,
+    "name": "未分類",
+    "description": "預設分類",
+    "videos_count": 0,
+    "lives_count": 0,
+    "parent_id": null,
+    "created_at": "2016-07-19T03:41:28Z",
+    "updated_at": "2016-07-19T03:41:28Z"
+  },
+  "ad_tag": {
+    "id": 24,
+    "name": "ad-tag-4",
+    "url": "http://hagenes.io/kellie",
+    "default": false,
+    "created_at": "2016-07-19T03:41:28Z",
+    "updated_at": "2016-07-19T03:41:28Z"
+  },
+  "user": null,
+  "tags": [
+
+  ],
+  "statistic_summary": null,
+  "live_id": null,
+  "live_started_at": null,
+  "live_ended_at": null,
+  "created_at": "2016-07-19T03:41:28Z",
+  "updated_at": "2016-07-19T03:41:28Z"
+}</pre>
+
+## Get Video Details for End Users
+
+### GET /api/v1/member/videos/:id
+
+The end user can only get the video details which are authorized. Otherwise, the response will be a `unauthorized resource` error.
+
+### Parameters
+
+| Name | Description | Required | Scope |
+|------|-------------|----------|-------|
+| id | The video id | true |  |
+
+
+### Response Fields
+
+Name : id
+Description : video id
+
+Name : title
+Description : 
+
+Name : synopsis
+Description : 
+
+Name : listed
+Description : 
+
+Name : available
+Description : 
+
+Name : accomplished
+Description : 
+
+Name : duration
+Description : 
+
+Name : resolution
+Description : 
+
+Name : embed_url
+Description : 
+
+Name : id
+Description : 
+
+Name : author
+Description : 
+
+Name : location
+Description : 
+
+Name : language
+Description : 
+
+Name : video_id
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : poster_url
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : source
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : id
+Description : 
+
+Name : custom
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : pre
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : mid
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : post
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : poster_type
+Description : Thumbnail set poster type
+
+Name : thumbnail_urls
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : update_at
+Description : Thumbnail set update at
+
+Name : id
+Description : Category id
+
+Name : default
+Description : 
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : videos_count
+Description : 
+
+Name : parent_id
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : id
+Description : ad tag id
+
+Name : name
+Description : 
+
+Name : url
+Description : 
+
+Name : default
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : user
+Description : user item
+
+Name : id
+Description : tag id
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : taggings_count
+Description : 
+
+Name : statistic_summary
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+### Request
+
+#### Headers
+
+<pre>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjYzLCJleHAiOjE0Njg5ODYwODl9.J_xZkVIRw0HhxikZgmqlQb12o7oz9RT8bgCo9h0opZQ
+Content-Type: application/json
+Host: example.org
+Cookie: </pre>
+
+#### Route
+
+<pre>GET /api/v1/member/videos/Nmx2eZx4</pre>
+
+### Response
+
+#### Headers
+
+<pre>Content-Type: application/json
+Content-Length: 1238
+ETag: W/&quot;ab9e7938e6e0ad3a9a4d431d5f55f37e&quot;
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 92f8a871-a63f-4c68-bf15-0f182423e0a7
+X-Runtime: 0.024502</pre>
+
+#### Status
+
+<pre>200 OK</pre>
+
+#### Body
+
+<pre>{
+  "id": "Nmx2eZx4",
+  "title": "Non qui sint optio odit.",
+  "synopsis": "Fugit commodi quaerat enim et consequatur quia consequatur voluptates.",
+  "public": true,
+  "accomplished": true,
+  "duration": 7796243,
+  "resolution": "_1080p",
+  "privacy": "PUBLIC",
+  "available": true,
+  "available_from": null,
+  "available_till": null,
+  "stream_url": "http://example.com/test.m3u8",
+  "metadata": {
+    "id": 12,
+    "author": null,
+    "location": null,
+    "language": null,
+    "video_id": "Nmx2eZx4",
+    "updated_at": "2016-07-19T03:41:29Z"
+  },
+  "poster_url": null,
+  "thumbnail_urls": null,
+  "download_urls": {
+    "source": "gs://straasio-vod-raw-staging-as/straas-dev-36/201607190341_Nmx2eZx4"
+  },
+  "embed_url": "https://app-staging.straas.net/straas-dev-36/videos/Nmx2eZx4",
+  "thumbnail_set": null,
+  "category": {
+    "id": 200,
+    "default": true,
+    "name": "未分類",
+    "description": "預設分類",
+    "videos_count": 0,
+    "lives_count": 0,
+    "parent_id": null,
+    "created_at": "2016-07-19T03:41:29Z",
+    "updated_at": "2016-07-19T03:41:29Z"
+  },
+  "ad_tag": {
+    "id": 32,
+    "name": "ad-tag-13",
+    "url": "http://wisoky.io/wilbert",
+    "default": false,
+    "created_at": "2016-07-19T03:41:29Z",
+    "updated_at": "2016-07-19T03:41:29Z"
+  },
+  "user": null,
+  "tags": [
+
+  ],
+  "statistic_summary": null,
+  "live_id": null,
+  "live_started_at": null,
+  "live_ended_at": null,
+  "created_at": "2016-07-19T03:41:29Z",
+  "updated_at": "2016-07-19T03:41:29Z"
+}</pre>
+
+## Get Videos
+
+### GET /api/v1/account/videos
+
+Get the video list.
+
+### Parameters
+
+| Name | Description | Required | Scope |
+|------|-------------|----------|-------|
+| page | Page of results to fetch | false |  |
+| per_page | Number of results to return per page | false |  |
+| ids | Video ids | false |  |
+| category_ids | Category ids | false |  |
+| tag_ids | Tag ids | false |  |
+| order_by | Specifies the method used to order entries in the API response. {create_time} | false |  |
+
+
+### Response Fields
+
+Name : id
+Description : video id
+
+Name : account_id
+Description : 
+
+Name : title
+Description : 
+
+Name : synopsis
+Description : 
+
+Name : listed
+Description : 
+
+Name : available
+Description : 
+
+Name : accomplished
+Description : 
+
+Name : duration
+Description : 
+
+Name : resolution
+Description : 
+
+Name : embed_url
+Description : 
+
+Name : id
+Description : 
+
+Name : author
+Description : 
+
+Name : location
+Description : 
+
+Name : language
+Description : 
+
+Name : video_id
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : poster_url
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : source
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : id
+Description : 
+
+Name : custom
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : pre
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : mid
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : post
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : poster_type
+Description : Thumbnail set poster type
+
+Name : thumbnail_urls
+Description : 
+
+Name : _720x405
+Description : 
+
+Name : _480x270
+Description : 
+
+Name : _128x72
+Description : 
+
+Name : update_at
+Description : Thumbnail set update at
+
+Name : id
+Description : Category id
+
+Name : default
+Description : 
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : videos_count
+Description : 
+
+Name : parent_id
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : id
+Description : ad tag id
+
+Name : name
+Description : 
+
+Name : url
+Description : 
+
+Name : default
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+Name : user
+Description : user item
+
+Name : id
+Description : tag id
+
+Name : name
+Description : 
+
+Name : description
+Description : 
+
+Name : taggings_count
+Description : 
+
+Name : statistic_summary
+Description : 
+
+Name : created_at
+Description : 
+
+Name : updated_at
+Description : 
+
+### Request
+
+#### Headers
+
+<pre>Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjU4LCJleHAiOjE0Njg5ODYwODh9.GSbZFDKdVDwBjdxDhAN45UiXIE6Kntt1AJwY8TBF25g
+Content-Type: application/json
+Host: example.org
+Cookie: </pre>
+
+#### Route
+
+<pre>GET /api/v1/account/videos?page=1&amp;per_page=5</pre>
+
+#### Query Parameters
+
+<pre>page: 1
+per_page: 5</pre>
+
+### Response
+
+#### Headers
+
+<pre>Total: 1
+Per-Page: 5
+Content-Type: application/json
+Content-Length: 1260
+ETag: W/&quot;bec7f4b3939bc49dea64edeea675ffde&quot;
+Cache-Control: max-age=0, private, must-revalidate
+X-Request-Id: 9c646c6e-8cea-4641-815b-c242a4b07d89
+X-Runtime: 0.030569</pre>
+
+#### Status
+
+<pre>200 OK</pre>
+
+#### Body
+
+<pre>[
+  {
+    "id": "dwSAXXwP",
+    "account_id": "straas-dev-18",
+    "title": "Eveniet vel voluptate voluptates.",
+    "synopsis": "Non ullam quam placeat et eos velit sed.",
+    "public": true,
+    "accomplished": true,
+    "duration": 4611692,
+    "resolution": "_1080p",
+    "privacy": "PUBLIC",
+    "available": true,
+    "available_from": null,
+    "available_till": null,
+    "stream_url": "http://example.com/test.m3u8",
+    "metadata": {
+      "id": 9,
+      "author": null,
+      "location": null,
+      "language": null,
+      "video_id": "dwSAXXwP",
+      "updated_at": "2016-07-19T03:41:28Z"
+    },
+    "poster_url": null,
+    "thumbnail_urls": null,
+    "download_urls": {
+      "source": "gs://straasio-vod-raw-staging-as/straas-dev-18/201607190341_dwSAXXwP"
+    },
+    "embed_url": "https://app-staging.straas.net/straas-dev-18/videos/dwSAXXwP",
+    "thumbnail_set": null,
+    "category": {
+      "id": 184,
+      "default": true,
+      "name": "未分類",
+      "description": "預設分類",
+      "videos_count": 0,
+      "lives_count": 0,
+      "parent_id": null,
+      "created_at": "2016-07-19T03:41:28Z",
+      "updated_at": "2016-07-19T03:41:28Z"
+    },
+    "ad_tag": {
+      "id": 23,
+      "name": "ad-tag-3",
+      "url": "http://romaguera.org/nolan.greenfelder",
+      "default": false,
+      "created_at": "2016-07-19T03:41:28Z",
+      "updated_at": "2016-07-19T03:41:28Z"
+    },
+    "user": null,
+    "tags": [
+
+    ],
+    "statistic_summary": null,
+    "live_id": null,
+    "live_started_at": null,
+    "live_ended_at": null,
+    "created_at": "2016-07-19T03:41:28Z",
+    "updated_at": "2016-07-19T03:41:28Z"
+  }
+]</pre>
+
