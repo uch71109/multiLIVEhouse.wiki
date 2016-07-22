@@ -42,7 +42,7 @@
 * [Get Playlist Details for End Users](#GetPlaylistDetailsForEndUsers)
 * [Get Playlists](#GetPlaylists)
 
-## Video
+## [Video](#VideoAPI)
 
 * [Get Video Details](#GetVideoDetails)
 * [Get Video Details for End Users](#GetVideoDetailsForEndUsers)
@@ -1588,6 +1588,8 @@ X-Runtime: 0.076671</pre>
     "updated_at": "2016-07-19T03:41:28Z"
   }
 ]</pre>
+
+# Video API<a name="VideoAPI"></a>
 
 ## Get Video Details<a name="GetVideoDetails"></a>
 
