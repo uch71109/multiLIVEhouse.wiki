@@ -4,7 +4,7 @@ Welcome to the multiLIVEhouse wiki!
 
 ## AccountService
 
-* [Create Token](accountservice/create_token.markdown)
+* [Create Token](#Cateogry)
 
 ## AdBanner
 
