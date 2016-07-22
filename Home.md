@@ -4,7 +4,7 @@ Welcome to the multiLIVEhouse wiki!
 
 ## AccountService
 
-* [Create Token](#Cateogry)
+* [Create Token](#cateogry)
 
 ## AdBanner
 
@@ -24,6 +24,6 @@ Welcome to the multiLIVEhouse wiki!
 * [Return an Ad Tag](adtag/return_an_ad_tag.markdown)
 * [Update an Ad Tag](adtag/update_an_ad_tag.markdown)
 
-## Cateogry<a name="Cateogry"></a>
+## Cateogry<a name="cateogry"></a>
 
 * [Get Categories](cateogry/get_categories.markdown)
