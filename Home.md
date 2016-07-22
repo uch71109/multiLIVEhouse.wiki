@@ -1,110 +1,56 @@
 # Straas Documentation
 
-## AccountService
+## [AccountService](#AccountServiceAPI)
 
-* [Create Token](accountservice/create_token.markdown)
+* [Create Token](#CreateToken)
 
-## AdBanner
+## [AdBanner](#AdBannerAPI)
 
-* [Create an Ad Banner](adbanner/create_an_ad_banner.markdown)
-* [Delete an Ad Banner](adbanner/delete_an_ad_banner.markdown)
-* [Get Ad Banners](adbanner/get_ad_banners.markdown)
-* [Get Ad Banners for editors](adbanner/get_ad_banners_for_editors.markdown)
-* [Get an Ad Banner](adbanner/get_an_ad_banner.markdown)
-* [Get an Ad Banner for editors](adbanner/get_an_ad_banner_for_editors.markdown)
-* [Update an Ad Banner](adbanner/update_an_ad_banner.markdown)
+* [Get Ad Banners](#GetAdBanners)
+* [Get an Ad Banner](#GetAnAdBanner)
 
-## AdTag
+## [Category](#CategoryAPI)
 
-* [Create an Ad Tag](adtag/create_an_ad_tag.markdown)
-* [Delete an Ad Tag](adtag/delete_an_ad_tag.markdown)
-* [Get Ad Tags](adtag/get_ad_tags.markdown)
-* [Return an Ad Tag](adtag/return_an_ad_tag.markdown)
-* [Update an Ad Tag](adtag/update_an_ad_tag.markdown)
+* [Get Categories](#GetCategories)
 
-## Cateogry
+## [Live](#LiveAPI)
 
-* [Get Categories](cateogry/get_categories.markdown)
+* [Get Live Details](#GetLiveDetails)
+* [Get Lives](#GetLives)
 
-## Editor
+## [Member](#MemberAPI)
 
-* [Create a token](editor/create_a_token.markdown)
+* [Create New Member](#CreateNewMember)
+* [Get Member Information](#GetMemberInformation)
 
-## Live
+## [MemberToken](#MemberTokenAPI)
 
-* [Get Live Details](live/get_live_details.markdown)
-* [Get Lives](live/get_lives.markdown)
+* [Create Member Token](#CreateMemberToken)
 
-## Member
+## [Order](#OrderAPI)
 
-* [Create New Member](member/create_new_member.markdown)
-* [Get Member Information](member/get_member_information.markdown)
+### [Before Create Payment](#BeforeCreatePayment)
 
-## MemberToken
+### [How to Begin Payment](#HowToBeginPayment)
 
-* [Create Member Token](membertoken/create_member_token.markdown)
+* [Get Order](#GetOrder)
+* [Get Orders](#GetOrders)
 
-## MonetizationRules
+## [Playlist](#PlaylistAPI)
 
-##Paywall: Monetization Rules
- Please note the concept of `monetization_rules` is different from the concept of `video` and `playlist`. Each video or playlist asset may own multiple `monetization_rules` to support flexible monetization strategy.  StraaS paywall system provides a variety of video asset monetization strategies, from time limited package, such as 3-days rental, 7-days rental, subscription model which automatically renew the package, etc.
-
-* [Get Monetization Rules](monetizationrules/get_monetization_rules.markdown)
-
-## Order
-
-### Before Create Payment
-
-  Before starting a payment, you must:
-
-  1. Register a payment gateway account such as pay2go.
-  2. Enable the monetization module.
-  3. Enter the StraaS CMS (Content Management System) and setup the payment gateway information (i.e. __key__ and __secret__).
-  4. Setup the monetization for your assets.
-
-  Now the monetization rules are available by [`GET /api/v1/account/monetization_rules`](#monetizationrules-get-monetization-rules).
-
-  
-### How to Begin Payment
-
-  The payment procedure is divided into 2 parts.
-  The first part is the communication between a client device (denoted as CILENT in the following section), which is your customer from browser or mobile App, and your server (denoted as SERVER in the following section).
-  The second part is between SERVER and your StraaS CMS (denoted as CMS in following section).
-  
-  1. [CLIENT <-> SERVER] CLIENT invokes payment procedure through UI
-     * e.g. An User clicks the purchase button in the web page and then send a request to SERVER to create an order.
-
-  2. [SERVER <-> CMS] Create an order
-     * After SERVER received CLIENT's request, SERVER creates an order by the [`API POST /api/v1/account/orders`](#order-create-order) with the monetization rule.
-     * Note that:
-       * The `return_url` should be provided in the API request by SERVER.
-       * The `redirect_url` is provided in the API response by CMS.
-  3. [CLIENT <-> SERVER] redirect user to the payment page
-     * After SERVER received the response from CMS, SERVER MUST redirect CLIENT to `redirect_rul` provided by CMS (Http status 302).
-     * All the transaction and data model will be handled in the page of `redirect_url`.
-  4. After the transaction is accomplished, CLIENT will be redirected to the `return_url` provided by SERVER, and the whole procedure is accomplished.
-
-  
-
-* [Create Order](order/create_order.markdown)
-* [Get Order](order/get_order.markdown)
-* [Get Orders](order/get_orders.markdown)
-
-## Playlist
-
-* [Get Playlist Details](playlist/get_playlist_details.markdown)
-* [Get Playlist Details for End Users](playlist/get_playlist_details_for_end_users.markdown)
-* [Get Playlists](playlist/get_playlists.markdown)
+* [Get Playlist Details](#GetPlaylistDetails)
+* [Get Playlist Details for End Users](#GetPlaylistDetailsForEndUsers)
+* [Get Playlists](#GetPlaylists)
 
 ## Video
 
-* [Get Video Details](video/get_video_details.markdown)
-* [Get Video Details for End Users](video/get_video_details_for_end_users.markdown)
-* [Get Videos](video/get_videos.markdown)
+* [Get Video Details](#GetVideoDetails)
+* [Get Video Details for End Users](#GetVideoDetailsForEndUsers)
+* [Get Videos](#GetVideos)
 
-# AccountService API
+# AccountService API<a name="AccountServiceAPI"></a>
 
-## Create Token
+## Create Token<a name="CreateToken"></a>
 
 ### POST /api/v1/service/token
 
@@ -161,9 +107,9 @@ X-Runtime: 0.604242</pre>
   "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjQzLCJleHAiOjE0Njg5ODYwODd9.TiUcol4kRTqVJHkICb8JlcE4NXX_9o5EG30UBl7nRyA"
 }</pre>
 
-# AdBanner API
+# AdBanner API<a name="AdBannerAPI"></a>
 
-## Get Ad Banners
+## Get Ad Banners<a name="GetAdBanners"></a>
 
 ### GET /api/v1/account/ad_banners
 
@@ -246,7 +192,7 @@ X-Runtime: 0.009552</pre>
   }
 ]</pre>
 
-## Get an Ad Banner
+## Get an Ad Banner<a name="GetAnAdBanner"></a>
 
 ### GET /api/v1/account/ad_banners/:id
 
@@ -327,9 +273,9 @@ X-Runtime: 0.006920</pre>
   "updated_at": "2016-07-19T03:41:27Z"
 }</pre>
 
-# Cateogry API
+# Category API<a name="CategoryAPI"></a>
 
-## Get Categories
+## Get Categories<a name="GetCategories"></a>
 
 ### GET /api/v1/account/categories
 
@@ -465,9 +411,9 @@ X-Runtime: 0.008007</pre>
   }
 ]</pre>
 
-# Live API
+# Live API<a name="LiveAPI"></a>
 
-## Get Live Details
+## Get Live Details<a name="GetLiveDetails"></a>
 
 ### GET /api/v1/account/lives/:id
 
@@ -623,7 +569,7 @@ Description :
 Name : updated_at
 Description : 
 
-## Get Lives
+## Get Lives<a name="GetLives"></a>
 
 ### GET /api/v1/account/lives
 
@@ -780,9 +726,9 @@ Description :
 Name : updated_at
 Description : 
 
-# Member API
+# Member API<a name="MemberAPI"></a>
 
-## Create New Member
+## Create New Member<a name="CreateNewMember"></a>
 
 ### POST /api/v1/account/members
 
@@ -844,7 +790,7 @@ X-Runtime: 0.006251</pre>
 }</pre>
 
 
-## Get Member Information
+## Get Member Information<a name="GetMemberInformation"></a>
 
 ### GET /api/v1/account/members/:id
 
@@ -904,9 +850,9 @@ X-Runtime: 0.004502</pre>
   "membership": "vip"
 }</pre>
 
-# MemberToken API
+# MemberToken API<a name="MemberTokenAPI"></a>
 
-## Create Member Token
+## Create Member Token<a name="CreateMemberToken"></a>
 
 ### GET /api/v1/account/member_token
 
@@ -962,9 +908,9 @@ X-Runtime: 0.004124</pre>
   "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcHBfaWQiOjEsImV4cCI6MTQ2NzM0OTMyOX0.5tVqlHFU5ZooFlgNWyNTz5ZfVLV8veDjYqBtGb3HnAI"
 }</pre>
 
-# Order API
+# Order API<a name="OrderAPI"></a>
 
-### Before Create Payment
+### Before Create Payment<a name="BeforeCreatePayment"></a>
 
   Before starting a payment, you must:
 
@@ -976,7 +922,7 @@ X-Runtime: 0.004124</pre>
   Now the monetization rules are available by [`GET /api/v1/account/monetization_rules`](#monetizationrules-get-monetization-rules).
 
   
-### How to Begin Payment
+### How to Begin Payment<a name="HowToBeginPayment"></a>
 
   The payment procedure is divided into 2 parts.
   The first part is the communication between a client device (denoted as CILENT in the following section), which is your customer from browser or mobile App, and your server (denoted as SERVER in the following section).
@@ -997,7 +943,7 @@ X-Runtime: 0.004124</pre>
 
   
 
-## Get Order
+## Get Order<a name="GetOrder"></a>
 
 ### GET /api/v1/account/orders/:id
 
@@ -1124,7 +1070,7 @@ X-Runtime: 0.004409</pre>
   }
 }</pre>
 
-## Get Orders
+## Get Orders<a name="GetOrders"></a>
 
 ### GET /api/v1/account/orders
 
@@ -1261,9 +1207,9 @@ X-Runtime: 0.004666</pre>
   }
 ]</pre>
 
-# Playlist API
+# Playlist API<a name="PlaylistAPI"></a>
 
-## Get Playlist Details
+## Get Playlist Details<a name="GetPlaylistDetails"></a>
 
 ### GET /api/v1/account/playlists/:id
 
@@ -1390,7 +1336,7 @@ X-Runtime: 0.011049</pre>
 }</pre>
 
 
-## Get Playlist Details for End Users
+## Get Playlist Details for End Users<a name="GetPlaylistDetailsForEndUsers"></a>
 
 ### GET /api/v1/member/playlists/:id
 
@@ -1512,7 +1458,7 @@ X-Runtime: 0.010694</pre>
   "updated_at": "2016-07-19T03:41:29Z"
 }</pre>
 
-## Get Playlists
+## Get Playlists<a name="GetPlaylists"></a>
 
 ### GET /api/v1/account/playlists
 
@@ -1643,7 +1589,7 @@ X-Runtime: 0.076671</pre>
   }
 ]</pre>
 
-## Get Video Details
+## Get Video Details<a name="GetVideoDetails"></a>
 
 ### GET /api/v1/account/videos/:id
 
@@ -1955,7 +1901,7 @@ X-Runtime: 0.044587</pre>
   "updated_at": "2016-07-19T03:41:28Z"
 }</pre>
 
-## Get Video Details for End Users
+## Get Video Details for End Users<a name="GetVideoDetailsForEndUsers"></a>
 
 ### GET /api/v1/member/videos/:id
 
@@ -2263,7 +2209,7 @@ X-Runtime: 0.024502</pre>
   "updated_at": "2016-07-19T03:41:29Z"
 }</pre>
 
-## Get Videos
+## Get Videos<a name="GetVideos"></a>
 
 ### GET /api/v1/account/videos
 
