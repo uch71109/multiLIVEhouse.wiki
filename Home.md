@@ -1,15 +1,21 @@
-# Straas Documentation
+Straas provides two ways to play stream.
+1. iframe
+2. SDK Player 
 
-## [AccountService](#AccountServiceAPI)
+# iframe Embed Player
+iframe is a html tag which is simple to embed on html page or some social network such as Facebook, Google+.
+Straas iframe have 3 types
+
+## Video
 
 * [Create Token](#CreateToken)
 
-## [AdBanner](#AdBannerAPI)
+## Playlist
 
 * [Get Ad Banners](#GetAdBanners)
 * [Get an Ad Banner](#GetAnAdBanner)
 
-## [Category](#CategoryAPI)
+## Live
 
 * [Get Categories](#GetCategories)
 
