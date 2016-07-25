@@ -47,7 +47,7 @@ loop	[1, 0]	If set to 1, video will loop	no	default 0 (false)
 
 ## SDK Player
 
-### Video
+### Get Started
 
 * url style<br/>
 **`https://app.straas.net/[account_id]/videos/[video_id]`**
