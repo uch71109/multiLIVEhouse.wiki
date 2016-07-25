@@ -29,3 +29,5 @@ loop	[1, 0]	If set to 1, video will loop	no	default 0 (false)
 ### Live
 
 * [Get Categories](#GetCategories)
+
+## SDK Player
