@@ -11,7 +11,7 @@ Straas iframe Embed Player have 3 types of player.
 
 ### Video
 
-* [Create Token](#CreateToken)
+* url style
 
 ### Playlist
 
