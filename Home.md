@@ -9,7 +9,7 @@ Straas iframe Embed Player have 3 types of player.
 * Playlist：A list of VOD playlist
 * Live：A live stream
 
-## Video
+### Video
 
 * [Create Token](#CreateToken)
 
