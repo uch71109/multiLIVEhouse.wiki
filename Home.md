@@ -1,6 +1,6 @@
 Straas provides two ways to play stream.
-1. iframe
-2. SDK Player 
+* [iframe Embed Player]
+* [SDK Player] 
 
 # iframe Embed Player
 iframe is a html tag which is simple to embed on html page or some social network such as Facebook, Google+.
