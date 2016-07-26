@@ -24,7 +24,7 @@ Below is a html sample which import Strass SDK and index.js, index.js will intro
 <script src="//app.straas.net/straas_sdk" async></script>
 ```
 
-## How to use Strass SDK
+# How to use Strass SDK
 
 ```js
 // First, get Straas instance using window.StraaS 
