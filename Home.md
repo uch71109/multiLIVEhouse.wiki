@@ -88,9 +88,11 @@ player = new Player('#player', {
     - loopPlay
         - Player.LoopPlay.YES
         - Player.LoopPlay.NO (default)
+
     - autoPlay
         - Player.AutoPlay.YES
         - Player.AutoPlay.NO (default)
+
     - playlistMenu
         - Player.PlaylistMenu.YES (default)
         - Player.PlaylistMenu.NO
