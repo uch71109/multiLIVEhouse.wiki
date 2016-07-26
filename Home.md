@@ -4,7 +4,7 @@ This section will introduce how to init a SDK player. SDK player provides genera
 
 # Html Sample
 
-Below is a html sample which import Strass SDK and index.js, index.js will introduce how to get player from Straas SDK.
+Below is a html sample which import Strass SDK and index.js, index.js will introduce how to use Straas SDK.
 
 ```js
 <!DOCTYPE html>
@@ -24,7 +24,9 @@ Below is a html sample which import Strass SDK and index.js, index.js will intro
 <script src="//app.straas.net/straas_sdk" async></script>
 ```
 
-# How to use Strass SDK
+## How to use Strass SDK
+
+In index.js, it writes code as below to get player instance.
 
 ```js
 // First, get Straas instance using window.StraaS 
@@ -36,6 +38,8 @@ Player = new Player(Argument1, Argument2, Argument3);
 ```
 
 ## Init player
+
+After get Straas player instance, you need to init it.
 
 ```js
 Player = new Player(Argument1, Argument2, Argument3);
@@ -65,15 +69,11 @@ player = new Player('#player', {
 ```
 
 * **type**
-
     - Player.Type.LIVE：Only single VOD
-
     - Player.Type.PLAYLIST：A list of VOD playlist
-
     - Player.Type.LIVE：A live stream
 
 * **id** (required)：
-
     - It means video id, you can get it from Straas management.
 
 * **accountId** (required)：
@@ -85,11 +85,15 @@ player = new Player('#player', {
     - SDK will verify token when VOD need to check permission. 
 
 * **playerVars** (optional)：
-    - loopPlay：Player.LoopPlay.YES, Player.LoopPlay.NO (default)
-
-    - autoPlay：Player.AutoPlay.YES, Player.AutoPlay.NO (default)
-
-    - playlistMenu：Player.PlaylistMenu.YES (default), Player.PlaylistMenu.NO
+    - loopPlay
+        - Player.LoopPlay.YES
+        - Player.LoopPlay.NO (default)
+    - autoPlay
+        - Player.AutoPlay.YES
+        - Player.AutoPlay.NO (default)
+    - playlistMenu
+        - Player.PlaylistMenu.YES (default)
+        - Player.PlaylistMenu.NO
 
 Argument3 is event triggers. Get video changed event or error event.**
 
@@ -114,9 +118,7 @@ player = new Player(..., ... , events: {
           {
             target: player
             body: {
-              // code: Player.ErrorReasonCode.UNAUTHORIZED // meaning: You haven't logged in
-              // code: Player.ErrorReasonCode.FORBIDDEN // meaning: You have logged in, but you don't have permission
-              code: Player.ErrorReasonCode.NOT_FOUND // meaning: The resource is not found
+              code: Player.ErrorReasonCode.NOT_FOUND
               reason: 'Video 84HhWLCK not found'
             }
           }
@@ -131,9 +133,40 @@ player = new Player(..., ... , events: {
   }))
 ```      
 
-## Sample Code
+* **onVideoChange**
+     
+    This event only trigger when type is Player.Type.PLAYLIST
 
-In index.js, first it gets player instance. After get straas player, you need to init it by injecting parameter.
+    - target: player
+        - The player object
+
+    - body：
+        - video
+            - id：It means id of this video
+
+* **onError**：
+
+    This event will trigger when error happened.
+
+    - target: player
+        - The player object
+    
+    - body：
+        - code
+            - Player.ErrorReasonCode.UNAUTHORIZED：You haven't logged in
+            - Player.ErrorReasonCode.FORBIDDEN：You have logged in, but you don't have permission
+            - Player.ErrorReasonCode.NOT_FOUND：The resource is not found
+        - reason：Error message
+
+## Get iframe from player
+
+You can get iframe object from player instance.
+
+```js
+var iframe = player.getIframe()
+```
+
+## Sample Code (index.js)
 
 ```js
 // index.js
@@ -146,18 +179,15 @@ window.StraaSOnInit = function StraaSOnInit() {
   var StraaS = window.StraaS
   var player = StraaS.Player
 
-  // First argument is a string, which is a css selector, that indicates the parent DOM of the embbed iframe
-  // Second argument is an object with all the required and optional configuration.
-  // Initializing this constructor will create an <iframe>, which is StraaS player after SDK is downloaded.
   player = new Player('#player', {
-    type: Player.Type.PLAYLIST, /* Player.Type.VIDEO (default), Player.Type.VIDEO, Player.Type.PLAYLIST */
-    id: '84HhWLCK', // required, put <videoId>'84HhWLCK' for video, or <playlistId>'MNtwmJS4' for playlist
-    accountId: 'straas.io', // required, please replace by your own accountId
-    token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9', // null, if guest
+    type: Player.Type.PLAYLIST,
+    id: '84HhWLCK',
+    accountId: 'straas.io'
+    token: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9',
     playerVars: {
-      loopPlay: Player.LoopPlay.YES, // Player.LoopPlay.YES, Player.LoopPlay.NO (default)
-      autoPlay: Player.AutoPlay.YES, // Player.AutoPlay.YES, Player.AutoPlay.NO (default)
-      playlistMenu: Player.PlaylistMenu.YES, // Player.PlaylistMenu.YES (default), Player.PlaylistMenu.NO
+      loopPlay: Player.LoopPlay.YES,
+      autoPlay: Player.AutoPlay.YES,
+      playlistMenu: Player.PlaylistMenu.YES
     },
     events: {
       onVideoChange: function onVideoChange(event) {
@@ -179,9 +209,7 @@ window.StraaSOnInit = function StraaSOnInit() {
           {
             target: player
             body: {
-              // code: Player.ErrorReasonCode.UNAUTHORIZED // meaning: You haven't logged in
-              // code: Player.ErrorReasonCode.FORBIDDEN // meaning: You have logged in, but you don't have permission
-              code: Player.ErrorReasonCode.NOT_FOUND // meaning: The resource is not found
+              code: Player.ErrorReasonCode.NOT_FOUND
               reason: 'Video 84HhWLCK not found'
             }
           }
